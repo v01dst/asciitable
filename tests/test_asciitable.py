@@ -38,7 +38,7 @@ class TestAsciiTable(unittest.TestCase):
 
     def test_explicit_align(self):
         out = render_table(ROWS, align=["c", "l"])
-        self.assertIn("| Ali  | 30 |", out)  # name centered in width 4 same, age left
+        self.assertIn("| Ali  | 30  |", out)  # name centered in width 4 same, age left
         out2 = render_table([{"a": "x"}], align={"a": "r"})
         self.assertIn("| a |", out2)
 
@@ -49,7 +49,7 @@ class TestAsciiTable(unittest.TestCase):
 
     def test_list_rows_with_headers(self):
         out = render_table([["Ali", "30"]], headers=["name", "age"])
-        self.assertIn("| Ali | 30 |", out)
+        self.assertIn("| Ali  |  30 |", out)
 
     def test_csv_helper(self):
         out = table_from_csv("name,age\nAli,30\nMona,25\n")

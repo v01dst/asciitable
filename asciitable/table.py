@@ -9,7 +9,7 @@ __all__ = ["render_table", "table_from_csv", "table_from_dicts"]
 _NUMERIC_RE = __import__("re").compile(r"^-?\d+(\.\d+)?$")
 
 _STYLES = {
-    "ascii": {"h": "+", "v": "|", "top": None, "mid": "+", "bottom": None, "ellipsis": "..."},
+    "ascii": {"h": "-", "v": "|", "top": None, "mid": "+", "bottom": None, "ellipsis": "..."},
     "markdown": {"h": "|", "v": "|", "top": None, "mid": None, "bottom": None, "ellipsis": "..."},
     "unicode": {"h": "─", "v": "│", "top": ("┌", "┬", "┐"), "mid": ("├", "┼", "┤"),
                 "bottom": ("└", "┴", "┘"), "ellipsis": "…"},
