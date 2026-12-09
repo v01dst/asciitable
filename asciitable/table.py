@@ -79,12 +79,32 @@ def _pad(text, width, align):
     return text.ljust(width)
 
 
-def render_table(rows, headers=None, style="ascii", align=None, max_width=None):
+def _sort_body(headers, body, sort_by, reverse):
+    if sort_by not in headers:
+        raise ValueError(f"unknown sort column {sort_by!r}; headers: {headers}")
+    idx = headers.index(sort_by)
+
+    def key(cell):
+        try:
+            return (0, float(cell), "")
+        except (TypeError, ValueError):
+            return (1, 0.0, cell)
+
+    present = [r for r in body if r[idx] != ""]
+    blanks = [r for r in body if r[idx] == ""]
+    present.sort(key=lambda r: key(r[idx]), reverse=reverse)
+    return present + blanks  # blanks last in both directions
+
+
+def render_table(rows, headers=None, style="ascii", align=None, max_width=None,
+                 sort_by=None, reverse=False):
     """Render `rows` (list of dicts or lists) as a table string."""
     if style not in _STYLES:
         raise ValueError(f"unknown style {style!r} (expected ascii, markdown, unicode)")
     spec = _STYLES[style]
     hdrs, body = _normalize(rows, headers)
+    if sort_by is not None:
+        body = _sort_body(hdrs, body, sort_by, reverse)
     aligns = _alignments(hdrs, body, align)
 
     if max_width is not None:

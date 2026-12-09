@@ -63,6 +63,17 @@ class TestAsciiTable(unittest.TestCase):
         out = render_table([{"a": None, "b": 1}])
         self.assertIn("|   | 1 |", out)
 
+    def test_sort_by(self):
+        rows = [{"name": "Ali", "age": 30}, {"name": "Mona", "age": 25}, {"name": "Omar", "age": 40}]
+        out = render_table(rows, sort_by="age")
+        lines = out.splitlines()
+        self.assertLess(lines.index("| Mona |  25 |"), lines.index("| Ali  |  30 |"))
+        self.assertLess(lines.index("| Ali  |  30 |"), lines.index("| Omar |  40 |"))
+        out_desc = render_table(rows, sort_by="age", reverse=True)
+        self.assertIn("Omar", out_desc.splitlines()[3])
+        with self.assertRaises(ValueError):
+            render_table(rows, sort_by="nope")
+
     def test_invalid(self):
         with self.assertRaises(ValueError):
             render_table(ROWS, style="fancy")
